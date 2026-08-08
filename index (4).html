@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maahi Patel — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vanilla:#FFF8EB;
+    --vanilla-2:#FBF2DF;
+    --sage:#9FB2AC;
+    --sage-deep:#6E837C;
+    --sage-line: rgba(93,13,24,0.16);
+    --blood:#5D0D18;
+    --blood-2:#7A1A26;
+    --ink:#2A211D;
+    --ink-soft:#5B5049;
+    --paper:#FFFEFA;
+    --radius: 6px;
+    --maxw: 1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--vanilla);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--blood); color:var(--vanilla); }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 40px; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--blood);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:'◆'; font-size:8px; color:var(--sage-deep); }
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; font-weight:500; color:var(--ink); letter-spacing:-0.01em; }
+  .serif-italic{ font-style:italic; font-weight:400; color:var(--blood); }
+  section{ position:relative; }
+  .divider{
+    width:100%; border:none; border-top:1px solid var(--sage-line);
+    margin:0;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Mono', monospace;
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:16px 30px; border-radius:2px; cursor:pointer;
+    border:1px solid var(--blood); transition: all .35s cubic-bezier(.4,0,.2,1);
+    background:transparent;
+  }
+  .btn-primary{ background:var(--blood); color:var(--vanilla); }
+  .btn-primary:hover{ background:var(--blood-2); transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(93,13,24,0.5); }
+  .btn-ghost{ color:var(--blood); }
+  .btn-ghost:hover{ background:var(--blood); color:var(--vanilla); transform:translateY(-2px); }
+  .btn svg{ width:14px; height:14px; transition:transform .3s ease; }
+  .btn:hover svg{ transform:translateX(3px); }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    padding:22px 40px;
+    display:flex; align-items:center; justify-content:space-between;
+    transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.nav.scrolled{
+    background:rgba(255,248,235,0.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    padding:14px 40px;
+    box-shadow:0 1px 0 var(--sage-line);
+  }
+  .nav-name{
+    font-family:'Fraunces', serif; font-style:italic; font-size:21px; font-weight:500;
+    color:var(--blood);
+  }
+  .nav-links{ display:flex; align-items:center; gap:38px; }
+  .nav-links a{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding-bottom:3px;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--blood);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .hamburger{ display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:210; background:none; border:none; }
+  .hamburger span{ width:24px; height:1.5px; background:var(--ink); display:block; transition:.3s; }
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--vanilla); z-index:199;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px;
+    transform:translateY(-100%); transition:transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{ font-family:'Fraunces', serif; font-size:30px; color:var(--blood); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; position:relative;
+    padding:140px 40px 80px;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute; border-radius:50%; background:var(--sage); opacity:0.35; filter:blur(2px);
+  }
+  .blob-1{ width:460px; height:420px; top:8%; right:-120px; border-radius:44% 56% 60% 40% / 50% 45% 55% 50%; }
+  .blob-2{ width:220px; height:220px; bottom:6%; left:-60px; border-radius:60% 40% 45% 55% / 55% 60% 40% 45%; opacity:0.28; }
+  .hero-tag-vert{
+    position:absolute; right:26px; top:50%; transform:translateY(-50%) rotate(180deg);
+    writing-mode:vertical-rl;
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--blood-2); opacity:0.7;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-inner{ max-width:var(--maxw); margin:0 auto; width:100%; position:relative; z-index:2; }
+  .hero-kicker{ margin-bottom:26px; }
+  .hero h1{
+    font-size:clamp(48px, 8vw, 104px);
+    line-height:0.98;
+    max-width:900px;
+    letter-spacing:-0.02em;
+  }
+  .hero .role{
+    font-family:'Space Mono', monospace; font-size:14px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-soft); margin:26px 0 30px; padding-left:2px;
+  }
+  .hero p.intro{
+    font-size:clamp(17px, 2vw, 21px); color:var(--ink-soft); max-width:560px; font-weight:300;
+    margin-bottom:14px; line-height:1.65;
+  }
+  .hero .skills-line{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--sage-deep); margin-bottom:44px;
+  }
+  .hero-actions{ display:flex; gap:18px; flex-wrap:wrap; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{ padding:130px 0; }
+  .section-head{ margin-bottom:64px; max-width:640px; }
+  .section-head h2{ font-size:clamp(32px, 4vw, 48px); margin-top:14px; }
+
+  /* ---------- ABOUT ---------- */
+  #about{ background:var(--paper); border-top:1px solid var(--sage-line); border-bottom:1px solid var(--sage-line); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .about-copy p{ font-size:19px; color:var(--ink-soft); font-weight:300; line-height:1.75; margin-bottom:20px;}
+  .about-copy p.lead{ font-family:'Fraunces', serif; font-size:26px; color:var(--ink); font-weight:400; line-height:1.5; }
+  .skills-list{ display:flex; flex-direction:column; }
+  .skill-row{
+    padding:28px 0; border-top:1px solid var(--sage-line);
+    display:grid; grid-template-columns:56px 1fr; gap:20px; align-items:baseline;
+  }
+  .skill-row:last-child{ border-bottom:1px solid var(--sage-line); }
+  .skill-num{ font-family:'Space Mono', monospace; font-size:13px; color:var(--sage-deep); }
+  .skill-row h4{ font-size:20px; margin-bottom:6px; font-weight:500; }
+  .skill-row p{ color:var(--ink-soft); font-size:15px; font-weight:300; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .edu-card{
+    background:var(--sage); border-radius:var(--radius); padding:36px 34px;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .edu-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -20px rgba(42,33,29,0.35); }
+  .edu-card .yr{ font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.1em; color:var(--blood); text-transform:uppercase; margin-bottom:14px; display:block;}
+  .edu-card h3{ color:var(--blood); font-size:24px; margin-bottom:10px; }
+  .edu-card p{ color:#2f3b37; font-size:14.5px; font-weight:400; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card{
+    border:1px solid var(--sage-line); border-radius:var(--radius);
+    padding:48px; background:var(--paper);
+    display:grid; grid-template-columns:1fr 1.4fr; gap:50px;
+  }
+  .exp-card .role-block .yr{ font-family:'Space Mono', monospace; font-size:12px; color:var(--sage-deep); letter-spacing:0.08em; text-transform:uppercase; }
+  .exp-card h3{ font-size:30px; margin:12px 0 6px; }
+  .exp-card .company{ color:var(--blood); font-family:'Space Mono', monospace; font-size:13px; letter-spacing:0.04em; }
+  .exp-card p.desc{ color:var(--ink-soft); font-size:16.5px; font-weight:300; margin-bottom:22px; }
+  .tools-line{ display:flex; flex-wrap:wrap; gap:10px; }
+  .tool-chip{
+    font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:0.04em;
+    border:1px solid var(--sage-deep); color:var(--sage-deep); padding:7px 14px; border-radius:20px;
+  }
+
+  /* ---------- WORK ---------- */
+  #work{ background:var(--paper); border-top:1px solid var(--sage-line); border-bottom:1px solid var(--sage-line); }
+  .project{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;
+    padding:70px 0; border-top:1px solid var(--sage-line);
+    cursor:pointer;
+  }
+  .project:last-child{ border-bottom:1px solid var(--sage-line); }
+  .project:nth-child(even) .project-media{ order:2; }
+  .project:nth-child(even) .project-copy{ order:1; }
+  .project-copy .folio{ font-family:'Space Mono', monospace; font-size:12px; color:var(--sage-deep); letter-spacing:.1em; margin-bottom:18px; display:block;}
+  .project-copy h3{ font-size:clamp(30px,3.4vw,44px); margin-bottom:14px; }
+  .project-copy .subtitle{ color:var(--blood); font-family:'Space Mono', monospace; font-size:13px; letter-spacing:.04em; margin-bottom:20px; }
+  .project-copy p.pdesc{ color:var(--ink-soft); font-size:16.5px; font-weight:300; max-width:440px; margin-bottom:26px; }
+  .tag-line{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; }
+  .tag{ font-family:'Space Mono', monospace; font-size:11px; color:var(--ink-soft); }
+  .tag:not(:last-child)::after{ content:'·'; margin-left:8px; color:var(--sage-deep); }
+  .view-case{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--blood); display:inline-flex; align-items:center; gap:8px; border-bottom:1px solid var(--blood); padding-bottom:4px;
+  }
+  .project-media{ position:relative; }
+
+  /* device frames */
+  .frame-browser{
+    background:#EDE6D6; border:1px solid var(--sage-line); border-radius:8px; overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(42,33,29,0.35);
+    transition:transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .project:hover .frame-browser, .project:hover .frame-phone{ transform:translateY(-6px); }
+  .frame-browser .bar{ display:flex; gap:6px; padding:11px 14px; background:#E4DCC8; }
+  .frame-browser .bar span{ width:8px; height:8px; border-radius:50%; background:#c9bfa6; }
+  .frame-browser .shot{ width:100%; aspect-ratio:16/10.2; overflow:hidden; position:relative; background:#fff; }
+  .frame-browser .shot img{ width:100%; position:absolute; top:0; left:0; }
+
+  .frame-phone{
+    width:230px; margin:0 auto; background:#20211d; border-radius:34px; padding:12px;
+    box-shadow:0 30px 60px -25px rgba(42,33,29,0.4);
+    transition:transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .frame-phone .screen{ border-radius:24px; overflow:hidden; aspect-ratio:9/19.5; position:relative; background:#fff; }
+  .frame-phone .screen img{ width:100%; position:absolute; top:0; left:0; }
+
+  /* ---------- APPROACH ---------- */
+  .approach-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--sage-line); border:1px solid var(--sage-line); }
+  .approach-card{ background:var(--vanilla); padding:40px 28px; }
+  .approach-card .num{ font-family:'Fraunces', serif; font-style:italic; font-size:40px; color:var(--sage); display:block; margin-bottom:26px; }
+  .approach-card h4{ font-size:19px; margin-bottom:10px; }
+  .approach-card p{ font-size:14px; color:var(--ink-soft); font-weight:300; }
+
+  /* ---------- CONTACT ---------- */
+  #contact{ padding:150px 0 110px; text-align:center; }
+  #contact h2{ font-size:clamp(36px,6vw,68px); max-width:820px; margin:20px auto 22px; }
+  #contact p.sub{ color:var(--ink-soft); font-size:18px; font-weight:300; margin-bottom:48px; }
+  .contact-actions{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+  footer{ padding:34px 0; border-top:1px solid var(--sage-line); }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  footer p{ font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ink-soft); letter-spacing:.03em; }
+
+  /* ---------- CASE STUDY MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(42,33,29,0.55); z-index:500;
+    opacity:0; pointer-events:none; transition:opacity .4s ease;
+    display:flex; justify-content:flex-end;
+  }
+  .modal-overlay.open{ opacity:1; pointer-events:all; }
+  .modal-panel{
+    width:min(920px, 100%); height:100%; background:var(--vanilla); overflow-y:auto;
+    transform:translateX(40px); transition:transform .5s cubic-bezier(.4,0,.2,1);
+    padding:0 0 100px;
+  }
+  .modal-overlay.open .modal-panel{ transform:translateX(0); }
+  .modal-head{
+    position:sticky; top:0; background:var(--vanilla); z-index:5;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 50px; border-bottom:1px solid var(--sage-line);
+  }
+  .modal-close{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--sage-deep);
+    background:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:.3s;
+  }
+  .modal-close:hover{ background:var(--blood); border-color:var(--blood); }
+  .modal-close:hover svg line{ stroke:var(--vanilla); }
+  .modal-body{ padding:56px 50px 0; }
+  .modal-body .m-eyebrow{ margin-bottom:18px; }
+  .modal-body h2{ font-size:clamp(32px,5vw,54px); margin-bottom:10px; }
+  .modal-body .m-sub{ color:var(--blood); font-family:'Space Mono', monospace; font-size:13px; margin-bottom:40px; }
+  .cs-meta{ display:flex; flex-wrap:wrap; gap:34px; padding-bottom:36px; margin-bottom:4px; border-bottom:1px solid var(--sage-line); }
+  .cs-meta div .m-k{ font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:6px; }
+  .cs-meta div .m-v{ font-size:14.5px; color:var(--ink); font-weight:500; }
+  .cs-section{ padding:40px 0; border-top:1px solid var(--sage-line); }
+  .cs-section:first-of-type{ border-top:none; }
+  .cs-section .cs-label{ font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:14px; }
+  .cs-section p{ color:var(--ink-soft); font-size:16.5px; font-weight:300; max-width:640px; }
+  .cs-section p + p{ margin-top:14px; }
+  .cs-section ul{ list-style:none; max-width:640px; }
+  .cs-section ul li{ color:var(--ink-soft); font-size:16px; font-weight:300; padding:10px 0 10px 26px; position:relative; border-top:1px solid var(--sage-line); }
+  .cs-section ul li:first-child{ border-top:none; }
+  .cs-section ul li::before{ content:'◆'; position:absolute; left:0; top:12px; font-size:7px; color:var(--sage-deep); }
+  .cs-section ul li strong{ color:var(--ink); font-weight:600; }
+  .cs-section ol.numbered{ list-style:none; max-width:640px; display:flex; flex-direction:column; gap:20px; }
+  .cs-section ol.numbered li{ display:grid; grid-template-columns:34px 1fr; gap:14px; color:var(--ink-soft); font-size:15.5px; font-weight:300; }
+  .cs-section ol.numbered li .li-num{ font-family:'Fraunces', serif; font-style:italic; color:var(--sage-deep); font-size:20px; }
+  .cs-section ol.numbered li strong{ display:block; color:var(--ink); font-weight:600; margin-bottom:2px; font-family:'Inter',sans-serif; }
+  .screens-list{ margin-top:18px; }
+  .screens-list .cs-label{ font-size:10.5px; margin-bottom:10px; }
+  .cs-gallery{ display:flex; gap:20px; overflow-x:auto; padding:26px 0 6px; scrollbar-width:thin; }
+  .cs-gallery .gphone{ flex:none; width:190px; }
+  .cs-gallery .gphone .frame-phone{ width:100%; }
+  .cs-gallery .gbrowser{ flex:none; width:520px; }
+  .cs-full-shot{ border:1px solid var(--sage-line); border-radius:8px; overflow:hidden; max-height:640px; overflow-y:auto; background:#fff;}
+  .cs-full-shot img{ width:100%; }
+  .gphone .frame-phone .screen{ aspect-ratio:auto; max-height:560px; overflow-y:auto; }
+  .gphone .frame-phone .screen img{ position:static; width:100%; }
+  .placeholder{ font-style:italic; color:var(--sage-deep); }
+
+  @media(max-width:980px){
+    .about-grid{ grid-template-columns:1fr; gap:50px; }
+    .exp-card{ grid-template-columns:1fr; gap:26px; }
+    .project{ grid-template-columns:1fr; gap:36px; }
+    .project:nth-child(even) .project-media{ order:1; }
+    .project:nth-child(even) .project-copy{ order:2; }
+    .approach-grid{ grid-template-columns:1fr 1fr; }
+    .edu-grid{ grid-template-columns:1fr; }
+    .modal-panel{ width:100%; }
+  }
+  @media(max-width:640px){
+    .wrap{ padding:0 22px; }
+    .nav-links{ display:none; }
+    .hamburger{ display:flex; }
+    .hero{ padding:120px 22px 60px; }
+    .section{ padding:90px 0; }
+    .approach-grid{ grid-template-columns:1fr; }
+    .modal-body{ padding:40px 24px 0; }
+    .modal-head{ padding:22px 24px; }
+    .hero-tag-vert{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <a href="#top" class="nav-name">Maahi.</a>
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-tag-vert">Portfolio — 2026 ◆ Anand, Gujarat</div>
+  <div class="hero-inner">
+    <div class="hero-kicker eyebrow">Selected Works, 2024–2026</div>
+    <h1>Hi, I'm <span class="serif-italic">Maahi.</span></h1>
+    <div class="role">UI / UX Designer</div>
+    <p class="intro">I design thoughtful digital experiences that make technology feel simple, intuitive, and accessible.</p>
+    <div class="skills-line">Visual Design ◆ Interaction Design ◆ User Research</div>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View my work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-ghost">Let's connect</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy">
+        <div class="eyebrow" style="margin-bottom:22px;">A little about me</div>
+        <p class="lead">I'm a UI/UX designer who enjoys turning complex ideas into simple, meaningful digital experiences.</p>
+        <p>I focus on understanding users, creating clear visual systems, and designing interfaces that are both functional and engaging — whether that's a heritage café brand or an AI-powered travel planner.</p>
+      </div>
+      <div class="skills-list">
+        <div class="skill-row">
+          <span class="skill-num">01</span>
+          <div><h4>User Research</h4><p>Understanding users, their needs and pain points.</p></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-num">02</span>
+          <div><h4>Interaction Design</h4><p>Creating intuitive flows and meaningful interactions.</p></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-num">03</span>
+          <div><h4>Visual Design</h4><p>Building clean, expressive and consistent interfaces.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Learning path</div>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>Anandalaya School</h3>
+        <p>Foundational schooling that shaped an early curiosity for art, structure and problem solving.</p>
+      </div>
+      <div class="edu-card">
+        <h3>ADIT, CVM University</h3>
+        <p>Computer Science &amp; Design — a design-focused engineering journey bridging code and visual craft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Where I've worked</div>
+      <h2>Experience</h2>
+    </div>
+    <div class="exp-card">
+      <div class="role-block">
+        <span class="yr">Current</span>
+        <h3>UI/UX Design Intern</h3>
+        <div class="company">Prelytix Private Limited</div>
+      </div>
+      <div>
+        <p class="desc">Worked on designing user-centered digital experiences, translating ideas into wireframes, interfaces and interactive prototypes using modern UI/UX design practices.</p>
+        <div class="tools-line">
+          <span class="tool-chip">Figma</span>
+          <span class="tool-chip">Adobe XD</span>
+          <span class="tool-chip">FigJam</span>
+          <span class="tool-chip">Miro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Case studies</div>
+      <h2>Selected Work</h2>
+      <p style="color:var(--ink-soft); font-weight:300; font-size:17px; margin-top:16px;">A collection of interfaces, experiences and visual explorations I've designed.</p>
+    </div>
+
+    <!-- Project 01 : TripMind -->
+    <article class="project" data-project="tripmind">
+      <div class="project-media">
+        <div class="frame-phone"><div class="screen"><img src="images/tripmind_planner.png" alt="TripMind AI trip planner screen"></div></div>
+      </div>
+      <div class="project-copy">
+        <span class="folio">No. 01 — TripMind</span>
+        <h3>AI-powered Travel Planning Experience</h3>
+        <div class="subtitle">Think Less. Explore More.</div>
+        <p class="pdesc">A travel planning experience designed to simplify itinerary creation through an intuitive AI-powered interface.</p>
+        <div class="tag-line">
+          <span class="tag">UI/UX Design</span><span class="tag">User Flow</span><span class="tag">Interaction Design</span><span class="tag">Prototyping</span>
+        </div>
+        <span class="view-case">View case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </article>
+
+    <!-- Project 02 : Rangrez Cafe -->
+    <article class="project" data-project="rangrez">
+      <div class="project-media">
+        <div class="frame-browser">
+          <div class="bar"><span></span><span></span><span></span></div>
+          <div class="shot"><img src="images/rangrez_hero.png" alt="Rangrez Cafe landing page"></div>
+        </div>
+      </div>
+      <div class="project-copy">
+        <span class="folio">No. 02 — Rangrez Café</span>
+        <h3>An Indian-inspired Café Experience</h3>
+        <div class="subtitle">Rooted in Tradition, Refined for Today.</div>
+        <p class="pdesc">A visual café experience inspired by Indian culture, traditional patterns, textures and contemporary digital design.</p>
+        <div class="tag-line">
+          <span class="tag">Visual Design</span><span class="tag">UI Design</span><span class="tag">Branding</span><span class="tag">Interaction</span>
+        </div>
+        <span class="view-case">View case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </article>
+
+    <!-- Project 03 : Marutinandan -->
+    <article class="project" data-project="maruti">
+      <div class="project-media">
+        <div class="frame-browser">
+          <div class="bar"><span></span><span></span><span></span></div>
+          <div class="shot"><img src="images/marutinandan.png" alt="Marutinandan Engineering Works website"></div>
+        </div>
+      </div>
+      <div class="project-copy">
+        <span class="folio">No. 03 — Marutinandan Engineering Works</span>
+        <h3>A Corporate Industrial Web Presence</h3>
+        <div class="subtitle">Trusted partner for fabrication &amp; machining.</div>
+        <p class="pdesc">A clean, information-rich landing page built for a precision engineering and machining company to present its services, capabilities and story to B2B clients.</p>
+        <div class="tag-line">
+          <span class="tag">UI Design</span><span class="tag">Web Design</span><span class="tag">Information Architecture</span>
+        </div>
+        <span class="view-case">View case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </article>
+
+    <!-- Project 04 : Italian Delight -->
+    <article class="project" data-project="italian">
+      <div class="project-media">
+        <div class="frame-phone"><div class="screen"><img src="images/italiandelight_soup.png" alt="Italian Delight food ordering app"></div></div>
+      </div>
+      <div class="project-copy">
+        <span class="folio">No. 04 — Italian Delight</span>
+        <h3>A Food Ordering App Concept</h3>
+        <div class="subtitle">Menu browsing, simplified.</div>
+        <p class="pdesc">A warm, illustrative food-ordering interface designed to make browsing a restaurant menu and building an order feel effortless.</p>
+        <div class="tag-line">
+          <span class="tag">UI Design</span><span class="tag">Mobile App</span><span class="tag">Visual Design</span>
+        </div>
+        <span class="view-case">View case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </article>
+
+    <!-- Project 05 : jobs.com -->
+    <article class="project" data-project="jobscom">
+      <div class="project-media">
+        <div class="frame-phone"><div class="screen"><img src="images/jobscom_listings.png" alt="jobs.com job search app"></div></div>
+      </div>
+      <div class="project-copy">
+        <span class="folio">No. 05 — jobs.com</span>
+        <h3>A Job Search App for Freshers</h3>
+        <div class="subtitle">Find your dream job now.</div>
+        <p class="pdesc">A mobile job-search experience scaffolded across the full flow — from sign-up to listings to individual applications — with a friendly, approachable visual tone.</p>
+        <div class="tag-line">
+          <span class="tag">UI/UX Design</span><span class="tag">User Flow</span><span class="tag">Mobile App</span>
+        </div>
+        <span class="view-case">View case study
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="section" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Process</div>
+      <h2>How I Design</h2>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-card"><span class="num">01</span><h4>Understand</h4><p>Research users, needs and problems.</p></div>
+      <div class="approach-card"><span class="num">02</span><h4>Explore</h4><p>Generate ideas, flows and wireframes.</p></div>
+      <div class="approach-card"><span class="num">03</span><h4>Design</h4><p>Create visual systems and meaningful interfaces.</p></div>
+      <div class="approach-card"><span class="num">04</span><h4>Refine</h4><p>Prototype, test and improve the experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Get in touch</div>
+    <h2>Let's create something meaningful.</h2>
+    <p class="sub">Have a project, idea or opportunity in mind? I'd love to hear about it.</p>
+    <div class="contact-actions">
+      <a href="mailto:hello@maahipatel.design" class="btn btn-primary">Email Me</a>
+      <a href="https://linkedin.com" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Maahi Patel. Designed &amp; built with care.</p>
+    <p>Anand, Gujarat, India</p>
+  </div>
+</footer>
+
+<!-- CASE STUDY MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-panel" id="modalPanel">
+    <div class="modal-head">
+      <span class="eyebrow" id="modalFolio">No. 01 — Case Study</span>
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="var(--ink)" stroke-width="2"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  // Nav scroll state
+  const siteNav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    siteNav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.project, .edu-card, .skill-row, .approach-card');
+  revealEls.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity .8s ease, transform .8s ease'; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Case study content
+  const projects = {
+    tripmind: {
+      folio: 'No. 01 — TripMind',
+      title: 'TripMind',
+      sub: 'Designing a smarter way to plan personalized trips with the help of AI.',
+      meta: { Role:'UI/UX Designer', Type:'Internship Project', Tools:'Figma, FigJam, Miro', Platform:'Mobile App' },
+      sections: [
+        { label:'The Problem', body:'<p>Planning a trip often means switching between multiple platforms to research destinations, activities, budgets, and itineraries. TripMind was designed to bring this process into one simple experience.</p>' },
+        { label:'Goal', body:`<p>Create an AI-powered travel planning experience that allows users to:</p>
+          <ul>
+            <li>Choose a destination</li>
+            <li>Define their travel preferences</li>
+            <li>Set number of travelers</li>
+            <li>Select trip duration</li>
+            <li>Set a budget</li>
+            <li>Generate a personalized itinerary</li>
+          </ul>` },
+        { label:'UX Process', body:'<p>Research → User Flow → Wireframes → UI Design → Prototype → Iteration</p>' },
+        { label:'My Design Approach', body:'<p>I focused on making the planning process feel simple, guided, and visually engaging rather than overwhelming users with too many options at once.</p>' },
+        { label:'Key Screens', body:`<div class="screens-list"><ul>
+            <li>Welcome / Landing</li><li>Destination discovery</li><li>Trip preferences</li>
+            <li>Number of travelers</li><li>Budget &amp; duration</li><li>AI-generated itinerary</li>
+            <li>Destination details</li><li>Trip summary</li>
+          </ul></div>`, gallery:['tripmind_splash.png','tripmind_planner.png','tripmind_explore2.png','tripmind_explore1.png','tripmind_santorini.png'] },
+        { label:'Key Design Decision', body:'<p><strong>Progressive input instead of one overwhelming form.</strong></p><p>Breaking trip planning into smaller steps makes the experience easier to understand and gives users a sense of progress.</p>' },
+        { label:'Outcome', body:'<p>Designed a complete mobile travel-planning experience that combines personalized inputs with AI-generated travel recommendations. AI travel planning is increasingly being explored as a way to simplify personalized itinerary creation.</p>' }
+      ]
+    },
+    rangrez: {
+      folio: 'No. 02 — Rangrez Café',
+      title: 'Rangrez Café',
+      sub: 'Reimagining a café website through the colors, textures, and visual language of Indian culture.',
+      meta: { Role:'UI/UX + Visual Designer', Type:'Personal Concept Project', Tools:'Figma', Platform:'Website' },
+      sections: [
+        { label:'The Concept', body:"<p>Rangrez Café is a conceptual café brand inspired by Indian art, culture, textures, and traditional visual elements. Instead of creating another generic modern café website, the interface was designed to feel like an extension of the café's identity.</p>" },
+        { label:'Design Challenge', body:'<p>How can a café website feel Indian, artistic, premium and easy to navigate — without becoming visually overwhelming?</p>' },
+        { label:'Design Direction', body:`<p>Explored:</p>
+          <ul>
+            <li>Indian textile-inspired textures</li>
+            <li>Kalamkari motifs</li>
+            <li>Warli-inspired illustrations</li>
+            <li>Mughal / Jharokha-inspired framing</li>
+            <li>Earthy vintage colors</li>
+            <li>Traditional Indian patterns</li>
+            <li>Editorial-style typography</li>
+          </ul>` },
+        { label:'Color Palette', body:'<p>Deep Green · Burgundy · Warm Gold · Cream</p>' },
+        { label:'UX Structure', body:'<p>Home → Story → Menu → Café Favourites → Desserts → Contact</p>' },
+        { label:'Visual Design', body:"<p>The visual system combines traditional Indian motifs with a modern interface structure. Tradition shouldn't feel old-fashioned.</p>" },
+        { label:'Key Screens', body:`<div class="screens-list"><ul>
+            <li>Hero / Landing page</li><li>Café story</li><li>Menu</li>
+            <li>Food categories</li><li>Special chai</li><li>Desserts</li><li>Contact</li>
+          </ul></div>`, gallery:['rangrez_hero.png','rangrez_story.png','rangrez_menu.png'] },
+        { label:'Design Highlight', body:'<p>Using cultural elements as part of the interface — not just decoration. The jharokha-inspired frame becomes a visual container for imagery rather than simply being placed as an ornamental element.</p>' }
+      ]
+    },
+    maruti: {
+      folio: 'No. 03 — Marutinandan Engineering Works',
+      title: 'Marutinandan Engineering Works',
+      sub: 'Creating a professional digital presence for an engineering and manufacturing business.',
+      meta: { Role:'UI/UX Designer', Type:'Website Design', Tools:'Figma', Platform:'Desktop Website' },
+      sections: [
+        { label:'The Problem', body:'<p>Industrial businesses often have complex products and services, but their websites can make it difficult for potential customers to quickly understand what the company does, its products and services, its capabilities, why customers should trust it, and how to get in touch.</p>' },
+        { label:'Goal', body:'<p>Design a website that communicates: <strong>Trust + Engineering Expertise + Professionalism.</strong></p>' },
+        { label:'UX Approach', body:'<p>Home → About → Products/Services → Industries → Projects → Contact</p>' },
+        { label:'Design Principles', body:`<ol class="numbered">
+            <li><span class="li-num">01</span><div><strong>Clear hierarchy</strong>Important business information is immediately visible.</div></li>
+            <li><span class="li-num">02</span><div><strong>Product-focused presentation</strong>Products and services are presented visually rather than through large blocks of text.</div></li>
+            <li><span class="li-num">03</span><div><strong>Strong CTA</strong>Users can quickly move toward contacting the company.</div></li>
+            <li><span class="li-num">04</span><div><strong>Industrial visual language</strong>Typography, imagery, spacing, and colors create a professional engineering identity.</div></li>
+          </ol>` },
+        { label:'Key Screens', body:`<div class="screens-list"><ul>
+            <li>Homepage</li><li>About</li><li>Services</li><li>Products</li>
+            <li>Project / Work section</li><li>Contact</li>
+          </ul></div>`, gallery:['marutinandan.png'] },
+        { label:'Outcome', body:'<p>Created a professional website experience that translates a technical business into a clear, approachable digital presence.</p>' }
+      ]
+    },
+    italian: {
+      folio: 'No. 04 — Italian Delight',
+      title: 'Italian Delight',
+      sub: 'A warm, illustrative food-ordering interface for browsing a menu and building an order with minimal friction.',
+      meta: { Role:'UI/UX Designer', Type:'Personal Concept Project', Tools:'Figma', Platform:'Mobile App' },
+      sections: [
+        { label:'The Problem', body:'<p>Menu browsing on many food apps feels transactional and cluttered. Italian Delight explores a friendlier, more illustrative approach without losing clarity on pricing and add-to-cart actions.</p>' },
+        { label:'UX Structure', body:'<p>Enter → Menu (category navigation) → Soup listing → Pizza listing → Next / Back stepped ordering flow.</p>' },
+        { label:'Visual Design', body:'<p>A soft, appetite-forward palette of tomato red and herb green, paired with rounded illustrative food art and a friendly serif wordmark.</p>' },
+        { label:'Key Screens', body:`<div class="screens-list"><ul>
+            <li>Enter / Landing</li><li>Menu navigation</li><li>Soup listing</li><li>Pizza listing</li>
+          </ul></div>`, gallery:['italiandelight_enter.png','italiandelight_soup.png','italiandelight_pizza.png'] },
+        { label:'Key Design Decision', body:'<p>A stepped mobile flow moving category by category with persistent Next / Back navigation and inline Add actions per item, rather than one long scrolling menu.</p>' },
+        { label:'Outcome', body:'<span class="placeholder">[Add project outcome details here]</span>' }
+      ]
+    },
+    jobscom: {
+      folio: 'No. 05 — jobs.com',
+      title: 'jobs.com',
+      sub: 'Designing a focused job-search experience that helps users discover and apply for relevant opportunities faster.',
+      meta: { Role:'UI/UX Designer', Type:'Personal Concept Project', Tools:'Figma', Platform:'Web / Mobile' },
+      sections: [
+        { label:'The Problem', body:`<p>Job seekers often have to deal with:</p>
+          <ul>
+            <li>Too many job listings</li>
+            <li>Irrelevant results</li>
+            <li>Difficult filtering</li>
+            <li>Information-heavy job descriptions</li>
+            <li>Unclear application status</li>
+          </ul>` },
+        { label:'Goal', body:'<p>Create a job platform where users can: Discover → Filter → Evaluate → Apply → Track.</p>' },
+        { label:'Target Users', body:'<p>Students &amp; fresh graduates, and early-career professionals.</p>' },
+        { label:'User Flow', body:'<p>Homepage → Search Jobs → Apply Filters → Job Results → Job Details → Apply → Application Tracking</p>' },
+        { label:'Key Features', body:`<ul>
+            <li><strong>Smart Search</strong> — search by role, skill, or location.</li>
+            <li><strong>Filters</strong> — Location · Experience · Salary · Job Type.</li>
+            <li><strong>Job Details</strong> — important information is prioritized instead of overwhelming the user.</li>
+            <li><strong>Application Tracking</strong> — users can see where they are in the hiring process.</li>
+          </ul>` },
+        { label:'Design Challenge', body:'<p>How can we make job searching feel less like scrolling through endless listings and more like finding the right opportunity?</p>' },
+        { label:'Design Solution', body:`<p>Focused on:</p>
+          <ul>
+            <li>Strong information hierarchy</li>
+            <li>Scannable job cards</li>
+            <li>Clear CTAs</li>
+            <li>Simple filtering</li>
+            <li>Consistent spacing</li>
+            <li>Minimal visual distractions</li>
+          </ul>
+          <p>Common patterns in job-search interfaces — clear filtering, scannable listings and visible application status — informed several of these decisions.</p>` },
+        { label:'Key Screens', body:`<div class="screens-list"><ul>
+            <li>Splash</li><li>Job listings</li><li>Job details / apply</li>
+          </ul></div>`, gallery:['jobscom_splash.png','jobscom_listings.png','jobscom_codepay.png'] }
+      ]
+    }
+  };
+
+  const overlay = document.getElementById('modalOverlay');
+  const modalBody = document.getElementById('modalBody');
+  const modalFolio = document.getElementById('modalFolio');
+  const modalClose = document.getElementById('modalClose');
+  const modalPanel = document.getElementById('modalPanel');
+
+  function isPhone(src){
+    return src.includes('tripmind') || src.includes('italiandelight') || src.includes('jobscom');
+  }
+
+  function renderGallery(images){
+    return images.map(img => {
+      if(isPhone(img)){
+        return `<div class="gphone"><div class="frame-phone"><div class="screen"><img src="images/${img}" alt=""></div></div></div>`;
+      } else {
+        return `<div class="gbrowser"><div class="cs-full-shot"><img src="images/${img}" alt=""></div></div>`;
+      }
+    }).join('');
+  }
+
+  function renderMeta(meta){
+    if(!meta) return '';
+    return `<div class="cs-meta">${Object.entries(meta).map(([k,v]) => `<div><div class="m-k">${k}</div><div class="m-v">${v}</div></div>`).join('')}</div>`;
+  }
+
+  function renderSection(s){
+    const gallery = s.gallery ? `<div class="cs-gallery">${renderGallery(s.gallery)}</div>` : '';
+    return `<div class="cs-section"><div class="cs-label">${s.label}</div>${s.body}${gallery}</div>`;
+  }
+
+  function openProject(key){
+    const p = projects[key];
+    if(!p) return;
+    modalFolio.textContent = p.folio;
+    modalBody.innerHTML = `
+      <div class="m-eyebrow eyebrow">Case Study</div>
+      <h2>${p.title}</h2>
+      <div class="m-sub">${p.sub}</div>
+      ${renderMeta(p.meta)}
+      ${p.sections.map(renderSection).join('')}
+    `;
+    overlay.classList.add('open');
+    modalPanel.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProject(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.project').forEach(el => {
+    el.addEventListener('click', () => openProject(el.dataset.project));
+  });
+  modalClose.addEventListener('click', closeProject);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeProject(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeProject(); });
+</script>
+
+</body>
+</html>
